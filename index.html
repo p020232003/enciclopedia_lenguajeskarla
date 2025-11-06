@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenguajes de Programación</title>
+    <style>
+        :root {
+            --pastel-purple: #c3b1e1;
+            --pink-gradient: linear-gradient(145deg, #ff69b4, #ffb6c1);
+            --shine-color: rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes background-move {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        @keyframes logo-float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-5px) scale(1.02); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        @keyframes sparkle-burst {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--pastel-purple);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            background-size: 300% 300%;
+            animation: background-move 15s ease-in-out infinite alternate;
+            overflow-x: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .title {
+            font-size: 3em;
+            color: #000;
+            text-align: center;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            animation: logo-float 4s ease-in-out infinite;
+        }
+
+        .power-girls-logo {
+            width: 150px;
+            height: auto;
+            object-fit: contain;
+            animation: logo-float 4s ease-in-out infinite;
+        }
+
+        .container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .lang-button {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--pink-gradient);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: visible;
+            text-align: center;
+            padding-top: 5px;
+        }
+
+        .lang-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .lang-logo {
+            width: 60%;
+            height: 60%;
+            object-fit: contain;
+            margin-bottom: 3px;
+        }
+
+        .lang-name {
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #000;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        .shine {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, var(--shine-color) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: sparkle-burst 0.6s ease-out forwards;
+            z-index: 10;
+        }
+
+        .footer {
+            padding: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .power-girls-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .power-girls-text {
+            font-size: 3em;
+            color: #000;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 25px;
+            border: 1px solid #888;
+            width: 85%;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            color: #ff69b4;
+            border-bottom: 2px solid #ffb6c1;
+            padding-bottom: 10px;
+        }
+
+        /* ===== CONFETI ===== */
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            background: var(--color);
+            opacity: 0.8;
+            animation: fall var(--duration) linear infinite;
+            z-index: 9999;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-container {
+            margin-top: 40px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .quiz-container h2 {
+            color: #ff69b4;
+        }
+
+        .quiz-question {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .quiz-options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        .quiz-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--pink-gradient);
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <img src="logo.jpg" alt="Logo Izquierdo" class="logo top-left">
+        <h1 class="title">LENGUAJES DE PROGRAMACIÓN</h1>
+        <img src="logo lobo.jpg" alt="Logo Lobo" class="logo top-right">
+    </header>
+
+    <main class="container">
+        <div class="buttons-grid">
+            <button class="lang-button" data-lang="Swift">
+                <img src="swift.jpg" alt="Logo Swift" class="lang-logo">
+                <span class="lang-name">Swift</span>
+            </button>
+
+            <button class="lang-button" data-lang="Ruby">
+                <img src="ruby.jpg" alt="Logo Ruby" class="lang-logo">
+                <span class="lang-name">Ruby</span>
+            </button>
+            
+            <button class="lang-button" data-lang="Python">
+                <img src="python.jpg" alt="Logo Python" class="lang-logo">
+                <span class="lang-name">Python</span>
+            </button>
+            
+            <button class="lang-button" data-lang="Java">
+                <img src="java.png" alt="Logo Java" class="lang-logo">
+                <span class="lang-name">Java</span>
+            </button>
+            
+            <button class="lang-button" data-lang="JavaScript">
+                <img src="java script.png" alt="Logo JavaScript" class="lang-logo">
+                <span class="lang-name">JavaScript</span>
+            </button>
+            
+            <button class="lang-button" data-lang="PHP">
+                <img src="PHP.jpg" alt="Logo PHP" class="lang-logo">
+                <span class="lang-name">PHP</span>
+            </button>
+            
+            <button class="lang-button" data-lang="HTML">
+                <img src="HTML.png" alt="Logo HTML" class="lang-logo">
+                <span class="lang-name">HTML</span>
+            </button>
+            
+            <button class="lang-button" data-lang="CSS">
+                <img src="CSS.jpg" alt="Logo CSS" class="lang-logo">
+                <span class="lang-name">CSS</span>
+            </button>
+            
+            <button class="lang-button" data-lang="C">
+                <img src="C.png" alt="Logo C" class="lang-logo">
+                <span class="lang-name">C</span>
+            </button>
+            
+            <button class="lang-button" data-lang="C++">
+                <img src="C++.png" alt="Logo C++" class="lang-logo">
+                <span class="lang-name">C++</span>
+            </button>
+            
+            <!-- 🎯 ¡AQUÍ ESTÁ LA IMAGEN DE C# AGREGADA! -->
+            <button class="lang-button" data-lang="C#">
+                <img src="C#.png" alt="Logo C#" class="lang-logo">
+                <span class="lang-name">C#</span>
+            </button>
+        </div>
+
+        <!-- ===== QUIZ ===== -->
+        <div class="quiz-container">
+            <h2>🧠 Mini Quiz</h2>
+            <form id="quiz-form">
+                <div class="quiz-question">1. ¿Cuál de estos lenguajes es más usado para desarrollo web del lado del servidor?</div>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="a"> a) Swift</label>
+                    <label><input type="radio" name="q1" value="b"> b) PHP</label>
+                    <label><input type="radio" name="q1" value="c"> c) C++</label>
+                </div>
+
+                <div class="quiz-question">2. ¿Qué lenguaje NO es de programación sino de marcado?</div>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="a"> a) JavaScript</label>
+                    <label><input type="radio" name="q2" value="b"> b) HTML</label>
+                    <label><input type="radio" name="q2" value="c"> c) Python</label>
+                </div>
+
+                <button type="button" class="quiz-button" onclick="checkQuiz()">Ver resultados</button>
+                <div class="quiz-result" id="quiz-result"></div>
+            </form>
+        </div>
+
+        <div id="info-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2 id="modal-title"></h2>
+                <p id="modal-info"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="power-girls-container">
+            <img src="logo power girls.jpg" alt="Power Girls" class="power-girls-logo">
+            <p class="power-girls-text">POWER GIRLS</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== INFORMACIÓN AMPLIADA POR LENGUAJE =====
+        const languageInfo = {
+            "Swift": {
+                title: "Swift",
+                info: `Swift es un lenguaje de programación multiparadigma, potente e intuitivo, creado por Apple en 2014 para desarrollar aplicaciones en iOS, macOS, watchOS y tvOS. Fue diseñado para ser seguro, rápido y fácil de leer. Su sintaxis es limpia y moderna, y evita errores comunes como los punteros nulos. Swift es ideal para crear apps móviles, especialmente si quieres publicar en la App Store. Además, tiene una gran comunidad y documentación oficial.`
+            },
+            "Ruby": {
+                title: "Ruby",
+                info: `Ruby es un lenguaje de programación interpretado, dinámico y orientado a objetos, creado en Japón en 1995. Es conocido por su sintaxis elegante y natural, que busca hacer feliz al programador. Ruby es muy usado en el desarrollo web gracias a Ruby on Rails, un framework poderoso y productivo. Es ideal para startups y prototipos rápidos. Además, tiene una comunidad muy amigable y una gran cantidad de librerías (gemas).`
+            },
+            "Python": {
+                title: "Python",
+                info: `Python es un lenguaje de programación interpretado, de alto nivel y multiparadigma, creado en 1991. Es muy popular por su sintaxis clara y legible, ideal para principiantes. Se usa en inteligencia artificial, ciencia de datos, automatización, desarrollo web y más. Tiene miles de librerías como NumPy, Pandas, Django y Flask. Python es enseñado en escuelas y universidades, y tiene una de las comunidades más grandes del mundo.`
+            },
+            "Java": {
+                title: "Java",
+                info: `Java es un lenguaje de programación orientado a objetos, creado por Sun Microsystems en 1995. Su filosofía es "Write Once, Run Anywhere", lo que significa que puedes ejecutar el mismo código en diferentes sistemas. Java es muy usado en empresas, aplicaciones móviles (Android), servidores y grandes sistemas. Es seguro, estable y tiene una gran comunidad. También es base para otros lenguajes como Kotlin.`
+            },
+            "JavaScript": {
+                title: "JavaScript",
+                info: `JavaScript es el lenguaje de la web. Se usa para crear interactividad en páginas web, como botones, animaciones, formularios y más. Con Node.js, también puedes usarlo en el servidor. Es el único lenguaje que puedes ejecutar directamente en el navegador. Es ideal para principiantes porque no necesitas instalar nada para empezar. Además, tiene millones de librerías y frameworks como React, Vue y Angular.`
+            },
+            "PHP": {
+                title: "PHP",
+                info: `PHP es un lenguaje de programación del lado del servidor, creado en 1995. Es especialmente útil para crear sitios web dinámicos. Es el lenguaje detrás de WordPress, la plataforma más usada para crear blogs y páginas web. PHP es fácil de aprender y muy usado en hosting compartido. Aunque a veces se critica, sigue siendo muy poderoso y versátil para el desarrollo web.`
+            },
+            "HTML": {
+                title: "HTML (HyperText Markup Language)",
+                info: `HTML no es un lenguaje de programación, sino un lenguaje de marcado. Se usa para estructurar el contenido de una página web: títulos, párrafos, imágenes, enlaces, formularios, etc. Es el esqueleto de cualquier sitio web. Sin HTML, no habría páginas web. Es el primer paso para cualquier persona que quiera aprender desarrollo web. Se escribe con etiquetas como <h1>, <p>, <img>, etc.`
+            },
+            "CSS": {
+                title: "CSS (Cascading Style Sheets)",
+                info: `CSS es el lenguaje que da estilo a las páginas web. Se usa para cambiar colores, fuentes, tamaños, márgenes, fondos, animaciones y diseños responsivos. CSS trabaja junto con HTML y JavaScript para crear sitios web modernos y atractivos. Con CSS puedes hacer que una página se vea profesional, elegante o divertida. También permite crear animaciones y efectos visuales sin necesidad de JavaScript.`
+            },
+            "C": {
+                title: "C",
+                info: `C es un lenguaje de programación estructurado y de bajo nivel, creado en 1972. Es muy poderoso y eficiente, ideal para sistemas operativos, microcontroladores y software embebido. Muchos lenguajes modernos como C++, Python y Ruby están basados en C. Aprender C te da una base sólida sobre cómo funciona la memoria, los punteros y el hardware. Es ampliamente usado en la industria de sistemas, videojuegos y dispositivos electrónicos.`
+            },
+            "C++": {
+                title: "C++",
+                info: `C++ es una extensión del lenguaje C que agrega programación orientada a objetos. Fue creado en 1985 y es muy usado en videojuegos, sistemas operativos, motores gráficos y aplicaciones de alto rendimiento. Es más complejo que C, pero también más poderoso. C++ te permite controlar el hardware y la memoria de forma muy precisa. Es ideal si quieres crear software rápido y eficiente, como juegos o simuladores.`
+            },
+            "C#": {
+                title: "C# (C Sharp)",
+                info: `C# es un lenguaje de programación orientado a objetos, creado por Microsoft en 2000. Es moderno, seguro y fácil de usar. Se usa mucho con el framework .NET para crear aplicaciones de Windows, servicios web y videojuegos con Unity. C# es ideal para principiantes porque tiene una sintaxis clara y una gran cantidad de herramientas. También es muy usado en empresas para crear software empresarial.`
+            }
+        };
+
+        const buttons = document.querySelectorAll('.lang-button');
+        const modal = document.getElementById('info-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalInfo = document.getElementById('modal-info');
+        const closeButton = document.querySelector('.close-button');
+
+        function createSparkle(button) {
+            const sparkle = document.createElement('span');
+            sparkle.className = 'shine';
+            button.appendChild(sparkle);
+            sparkle.addEventListener('animationend', () => sparkle.remove());
+        }
+
+        function showLanguageInfo(langName) {
+            const data = languageInfo[langName];
+            if (data) {
+                modalTitle.textContent = data.title;
+                modalInfo.textContent = data.info;
+                modal.style.display = "block";
+            }
+        }
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const langName = button.getAttribute('data-lang');
+                createSparkle(button);
+                showLanguageInfo(langName);
+            });
+        });
+
+        closeButton.addEventListener('click', () => modal.style.display = "none");
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) modal.style.display = "none";
+        });
+
+        // ===== CONFETI =====
+        const confettiColors = ['#ffb6c1','#ff69b4','#c3b1e1','#dda0dd','#87ceeb','#98fb98','#fdfd96','#ffd1dc'];
+        function createConfetti() {
+            for (let i = 0; i < 60; i++) {
+                const span = document.createElement('span');
+                span.className = 'confetti';
+                span.style.setProperty('--color', confettiColors[Math.floor(Math.random() * confettiColors.length)]);
+                span.style.setProperty('--duration', Math.random() * 4 + 6 + 's');
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(span);
+            }
+        }
+        createConfetti();
+
+        // ===== QUIZ =====
+        function checkQuiz() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const result = document.getElementById('quiz-result');
+
+            if (!q1 || !q2) {
+                result.textContent = "⚠️ Por favor responde ambas preguntas.";
+                return;
+            }
+
+            let score = 0;
+            if (q1.value === 'b') score++;
+            if (q2.value === 'b') score++;
+
+            result.textContent = `✅ Tu resultado: ${score}/2 correctas.`;
+        }
+    </script>
+</body>
+</html>
